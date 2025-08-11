@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>RankBooster VIP Rey - Mock</title>
+<style>
+  :root{
+    --blue:#1691d6;
+    --dark:#1e1e1f;
+    --panel:#111214;
+    --accent:#c83b34;
+    --muted:#b4b4b4;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  }
+
+  html,body{height:100%;margin:0;background:#000;}
+  body{
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+    background-image: url('https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=');
+    background-size:cover;
+    background-position:center;
+    position:relative;
+    overflow:auto;
+  }
+
+  .bg-overlay{
+    position:fixed;
+    inset:0;
+    backdrop-filter: blur(6px) saturate(120%);
+    -webkit-backdrop-filter: blur(6px) saturate(120%);
+    background: rgba(0,0,0,0.25);
+    z-index:0;
+  }
+
+  .container{
+    width: 360px;
+    max-width:94%;
+    margin-top:20px;
+    z-index:2;
+  }
+
+  .header{
+    background:var(--blue);
+    color:white;
+    padding:14px 18px;
+    border-radius:18px 18px 6px 6px;
+    font-weight:600;
+    box-shadow: 0 6px 18px rgba(9,50,78,0.2);
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+
+  .card{
+    margin-top:12px;
+    background: linear-gradient(180deg, rgba(0,0,0,0.55), rgba(0,0,0,0.6));
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+    border: 1px solid rgba(255,255,255,0.03);
+  }
+
+  .card-content{
+    padding:20px;
+    background: rgba(10,10,10,0.85);
+  }
+
+  .row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:18px;
+  }
+
+  .label{
+    color:var(--accent);
+    font-weight:700;
+    font-size:18px;
+  }
+  .label.small{font-size:16px;color:#fff;opacity:0.9;font-weight:700;}
+
+  .toggle{
+    width:46px;height:26px;border-radius:20px;background:#2b2b2b;position:relative;cursor:pointer;
+    display:inline-block;flex-shrink:0;box-shadow:inset 0 -2px 0 rgba(0,0,0,0.4);
+  }
+  .toggle .knob{
+    position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#ddd;transition:all .18s ease;
+    box-shadow:0 2px 6px rgba(0,0,0,0.5);
+  }
+  .toggle.on{background:linear-gradient(90deg,#6fcf97,#2aa65b);}
+  .toggle.on .knob{left:23px;background:white;}
+
+  .start-row{
+    text-align:center;
+    background:var(--accent);
+    padding:14px 12px;
+    font-weight:800;
+    color:white;
+    letter-spacing:1px;
+    cursor:pointer;
+    user-select:none;
+  }
+  .start-row:active{transform:translateY(1px);}
+  .footnote{
+    padding:10px 14px;color:var(--muted);font-size:12px;text-align:center;background:rgba(0,0,0,0.2);
+  }
+
+  @media (max-width:420px){
+    .container{width:340px}
+    .label{font-size:16px}
+  }
+</style>
+</head>
+<body>
+  <div class="bg-overlay"></div>
+
+  <div class="container" role="main">
+    <div class="header">RankBooster VIP Rey</div>
+
+    <div class="card" aria-label="controls">
+      <div class="card-content">
+        <div class="row">
+          <div class="label">Damage Boost</div>
+          <div class="toggle" data-key="damageBoost" tabindex="0" role="switch" aria-checked="false">
+            <div class="knob"></div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="label">RankBooster</div>
+          <div class="toggle" data-key="rankBooster" tabindex="0" role="switch" aria-checked="false">
+            <div class="knob"></div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="label">Auto Win</div>
+          <div class="toggle" data-key="autoWin" tabindex="0" role="switch" aria-checked="false">
+            <div class="knob"></div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="label">Anti Baned</div>
+          <div class="toggle" data-key="antiBan" tabindex="0" role="switch" aria-checked="false">
+            <div class="knob"></div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="label">Fast Farm</div>
+          <div class="toggle" data-key="fastFarm" tabindex="0" role="switch" aria-checked="false">
+            <div class="knob"></div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="label small">Damage Brutal ++</div>
+          <div class="toggle" data-key="damageBrutal" tabindex="0" role="switch" aria-checked="false">
+            <div class="knob"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="startBtn" class="start-row" role="button" tabindex="0" aria-pressed="false" aria-label="Mulai Mobile Legends">START MLBB</div>
+      <div class="footnote">Saat Start akan mencoba membuka Mobile Legends (Android). Jika tidak terpasang, akan muncul notifikasi dari sistem.</div>
+    </div>
+  </div>
+
+<script>
+  // Toggle logic (keyboard + click)
+  document.querySelectorAll('.toggle').forEach(t => {
+    t.addEventListener('click', () => toggleSwitch(t));
+    t.addEventListener('keydown', (e) => {
+      if(e.key === 'Enter' || e.key === ' '){
+        e.preventDefault();
+        toggleSwitch(t);
+      }
+    });
+  });
+
+  function toggleSwitch(el){
+    const isOn = el.classList.toggle('on');
+    el.setAttribute('aria-checked', isOn ? 'true' : 'false');
+    const key = el.dataset.key;
+    console.log(key, '=>', isOn);
+    localStorage.setItem('rb_'+key, isOn ? '1' : '0');
+  }
+
+  // Restore toggle state from localStorage
+  document.querySelectorAll('.toggle').forEach(t => {
+    const key = t.dataset.key;
+    if(localStorage.getItem('rb_'+key) === '1') {
+      t.classList.add('on');
+      t.setAttribute('aria-checked','true');
+    }
+  });
+
+  function openMLBB(){
+    const packageName = 'com.mobile.legends';
+    const schemeUrl = 'mlbb://';
+    const intentUrl = 'intent://#Intent;package=' + packageName + ';end';
+
+    let opened = false;
+
+    // Coba buka aplikasi via scheme dengan iframe
+    const iframe = document.createElement('iframe');
+    iframe.style.display = 'none';
+    iframe.src = schemeUrl;
+    document.body.appendChild(iframe);
+
+    const start = Date.now();
+
+    setTimeout(() => {
+      document.body.removeChild(iframe);
+      if (!opened && Date.now() - start < 1200) {
+        // Jika gagal buka scheme, fallback ke intent URL
+        window.location = intentUrl;
+      }
+    }, 1000);
+
+    // Tandai opened jika user keluar halaman (berhasil buka app)
+    window.addEventListener('pagehide', () => {
+      opened = true;
+    });
+  }
+
+  const startBtn = document.getElementById('startBtn');
+  startBtn.addEventListener('click', () => {
+    // Simpan toggle state dulu
+    const state = {};
+    document.querySelectorAll('.toggle').forEach(t => {
+      state[t.dataset.key] = t.classList.contains('on');
+    });
+    console.log('Start pressed — current state:', state);
+
+    openMLBB();
+  });
+  startBtn.addEventListener('keydown', (e) => {
+    if(e.key === 'Enter' || e.key === ' '){
+      e.preventDefault();
+      openMLBB();
+    }
+  });
+</script>
+</body>
+</html>
